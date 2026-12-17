@@ -7,13 +7,13 @@
 将以下地址复制到 GKD 中添加订阅：
 
 ```text
-https://raw.githubusercontent.com/yushengruohui/gkd-rule/main/dist/gkd.json5
+https://raw.githubusercontent.com/ry4nyu/gkd-rule/main/dist/gkd.json5
 ```
 
 若无法访问 GitHub Raw，可使用 jsDelivr：
 
 ```text
-https://fastly.jsdelivr.net/gh/yushengruohui/gkd-rule@main/dist/gkd.json5
+https://fastly.jsdelivr.net/gh/ry4nyu/gkd-rule@main/dist/gkd.json5
 ```
 
 ## 本地开发
@@ -21,7 +21,7 @@ https://fastly.jsdelivr.net/gh/yushengruohui/gkd-rule@main/dist/gkd.json5
 项目要求 Node.js 22 或更高版本（仓库使用 Node.js 24）和 pnpm 10。
 
 ```shell
-git clone https://github.com/yushengruohui/gkd-rule.git
+git clone https://github.com/ry4nyu/gkd-rule.git
 cd gkd-rule
 pnpm install
 ```
