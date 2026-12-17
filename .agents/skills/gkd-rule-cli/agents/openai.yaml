@@ -1,4 +1,4 @@
 interface:
   display_name: "GKD Rule CLI"
-  short_description: "Turn GKD snapshots into verified rule commits."
-  default_prompt: "Use $gkd-rule-cli to turn this GKD snapshot into a validated rule."
+  short_description: "Find and adapt app-specific GKD rules with GitHub CLI."
+  default_prompt: "Use $gkd-rule-cli to search GitHub with gh for the requested app and behavior, assess recent fixes, adapt reliable rules, and report sources and checks."

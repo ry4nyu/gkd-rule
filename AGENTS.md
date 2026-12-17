@@ -9,6 +9,15 @@ prioritizing a smooth, unobtrusive experience. Do not add global subscription
 rules: `src/globalGroups.ts` stays empty, and rules are only added for
 specifically designated apps as app-specific rules under `src/apps/`.
 
+## Finding App Rules
+
+Start with the app name and requested behavior. Use the
+[`gkd-rule-cli` skill](.agents/skills/gkd-rule-cli/SKILL.md) and GitHub CLI
+(`gh`) to identify the package, find upstream GKD rules, and review recent
+fixes and failure reports before adding or repairing selectors. Do not ask
+for snapshots or require device access. If no reliable match exists, leave
+the affected rule unchanged and explain the gap.
+
 ## Project Structure & Module Organization
 
 Keep editable subscription definitions in `src/`:
@@ -48,17 +57,17 @@ package ID as the filename, and export the defined rule object as the default.
 
 ## Commit & Pull Request Guidelines
 
-The available history contains only the initial commit, so no established
-commit-message convention can be inferred. Use short, imperative subjects,
+Use short, imperative subjects,
 for example `Add rules for com.example.app`. Keep commits scoped to one logical
 rule or metadata change. Before submitting a pull request, run `pnpm check`,
-describe the affected app/groups and expected behavior, link any relevant
-issue, and include screenshots or recordings when a UI selector change needs
-visual evidence. Do not commit generated `dist/` changes unless the release
+describe the affected app/groups and expected behavior, and link the upstream
+rules and relevant issues. Distinguish static checks from device testing.
+Do not commit generated `dist/` changes unless the release
 workflow or project policy specifically requires them.
 
 After each content change, run the relevant validation. If it passes, commit
-the completed change with Git.
+the completed change locally with Git. Preserve unrelated changes, including
+staged work. Commit only the intended changes. Do not push unless requested.
 
 ## Subscription Safety
 
