@@ -12,7 +12,7 @@ export default defineGkdApp({
         {
           key: 1,
           name: '点击跳过',
-          matches: '@[clickable=true] > [text$=" 跳过"]',
+          matches: '@[clickable=true] > [text*="跳过"]',
         },
       ],
     },
