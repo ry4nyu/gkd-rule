@@ -18,6 +18,14 @@ https://raw.githubusercontent.com/ry4nyu/gkd-rule/main/dist/gkd.json5
 https://fastly.jsdelivr.net/gh/ry4nyu/gkd-rule@main/dist/gkd.json5
 ```
 
+## 开屏广告维护
+
+只有在 `src/apps/<包名>.ts` 中调用 [createSplashAdGroup](src/splashAd.ts) 的应用才会启用模板。默认匹配 3 秒，每次切入应用最多点击一次。新增应用时先核对历史规则或上游选择器，再选择可点击父节点、广告描述或控件 ID。只有已验证的备用选择器才加入同一条规则的 `anyMatches`。
+
+GitHub Actions 的 `Check upstream splash rules` 每天北京时间 09:17 检查 [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription) 发布的开屏规则，也支持手动运行。在运行摘要中查看新增、修改、移除和暂无覆盖的应用。检查只读，不会自动改动订阅。
+
+本地登录 GitHub CLI 后运行 `pnpm exec tsx scripts/checkSplashUpstream.ts`。复核所有变更后，将脚本中的 `baseline` 更新为报告对比链接里的目标提交 SHA。未更新基准时，后续检查会继续报告差异。
+
 ## 本地开发
 
 项目要求 Node.js 22 或更高版本（仓库使用 Node.js 24）和 pnpm 10。
