@@ -7,12 +7,15 @@ export default defineGkdApp({
     {
       key: 1,
       name: '开屏广告',
-      activityIds: ['.compose.ui.ad.ADActivity'],
+      matchTime: 1000,
+      actionMaximum: 1,
+      resetMatch: 'app',
       rules: [
         {
           key: 1,
           name: '点击跳过',
-          matches: '@[clickable=true] > [text*="跳过"]',
+          matches:
+            '@[clickable=true][visibleToUser=true] > [text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
         },
       ],
     },
