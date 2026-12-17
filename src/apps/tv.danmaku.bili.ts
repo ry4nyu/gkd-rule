@@ -27,6 +27,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 1,
+          fastQuery: true,
           matches:
             '@[vid="more_layout"][clickable=true][visibleToUser=true][parent.parent.vid="ad_tint_frame"]',
         },
