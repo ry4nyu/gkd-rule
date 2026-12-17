@@ -1,9 +1,22 @@
 import { defineGkdApp } from '@gkd-kit/define';
+import { createSplashAdGroup, skipById } from '../splashAd';
 
 export default defineGkdApp({
   id: 'tv.danmaku.bili',
   name: '哔哩哔哩',
   groups: [
+    createSplashAdGroup({
+      key: -1,
+      activityIds: ['tv.danmaku.bili.MainActivityV2'],
+      fastQuery: true,
+      matchRoot: true,
+      rules: [
+        {
+          key: 1,
+          anyMatches: [skipById('count_down'), skipById('skip')],
+        },
+      ],
+    }),
     {
       key: 1,
       name: '视频广告',
