@@ -44,7 +44,9 @@ pnpm build  # 校验并生成 dist/gkd.json5
 - [全局规则](./src/globalGroups.ts)
 - [应用规则](./src/apps)
 
-每个应用使用其 Android 包名作为文件名，例如 `src/apps/com.tencent.mm.ts`。新增或修改规则后，请运行 `pnpm check` 确认规则有效；构建产物位于 `dist/`，无需手动编辑。
+每个应用使用其 Android 包名作为文件名，例如 `src/apps/com.tencent.mm.ts`。新增或修改规则后，请运行 `pnpm check` 确认规则有效。
+
+推送到 `main` 后，GitHub Actions 会自动构建订阅。订阅内容有变化时，机器人会将更新后的 `dist/` 提交到 `main`。日常只需提交源码，无需手动构建。机器人提交后，可用 `git pull --rebase` 同步本地分支。
 
 ## 贡献
 
