@@ -6,17 +6,6 @@ export default defineGkdApp({
   groups: [
     {
       key: 1,
-      name: '开屏广告',
-      activityIds: ['tv.danmaku.bili.MainActivityV2'],
-      rules: [
-        {
-          key: 1,
-          matches: '[vid="count_down"][visibleToUser=true][clickable=true]',
-        },
-      ],
-    },
-    {
-      key: 2,
       name: '视频广告',
       enable: true,
       activityIds: [

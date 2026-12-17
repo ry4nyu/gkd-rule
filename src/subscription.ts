@@ -5,7 +5,7 @@ import globalGroups from './globalGroups';
 
 export default defineGkdSubscription({
   id: 233,
-  name: 'Subscription',
+  name: 'ryan-gkd-rule',
   version: 0,
   author: 'author',
   checkUpdateUrl: './gkd.version.json5',
