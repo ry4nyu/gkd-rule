@@ -18,6 +18,15 @@ fixes and failure reports before adding or repairing selectors. Do not ask
 for snapshots or require device access. If no reliable match exists, leave
 the affected rule unchanged and explain the gap.
 
+## Temporary Files
+
+Keep all agent-created temporary files under `ai_tmp/` at the project root.
+Create subdirectories as needed. Use `ai_tmp/deliverables/` for temporary
+reports and handoff documents, `ai_tmp/repos/<owner>/<repo>/` for reference
+clones, and `ai_tmp/research/` for saved searches and downloaded source files.
+Keep scratch scripts and isolated build copies under `ai_tmp/` as well.
+Preserve existing files and never stage or commit this directory.
+
 ## Project Structure & Module Organization
 
 Keep editable subscription definitions in `src/`:
