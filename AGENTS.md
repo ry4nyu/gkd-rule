@@ -2,13 +2,20 @@
 
 For GKD rule authoring requirements, see [`.agents/spec/gkd-rules.md`](.agents/spec/gkd-rules.md).
 
+## Project Scope
+
+This is a personal GKD subscription maintained by the developer for daily use,
+prioritizing a smooth, unobtrusive experience. Do not add global subscription
+rules: `src/globalGroups.ts` stays empty, and rules are only added for
+specifically designated apps as app-specific rules under `src/apps/`.
+
 ## Project Structure & Module Organization
 
-This is a TypeScript template for a GKD subscription. Keep editable
-subscription definitions in `src/`:
+Keep editable subscription definitions in `src/`:
 
 - `subscription.ts` defines metadata and imports app rules.
-- `categories.ts` and `globalGroups.ts` define shared rule data.
+- `categories.ts` defines shared category data.
+- `globalGroups.ts` is intentionally empty (no global rules).
 - `apps/` contains one rule module per Android package, named after its package
   ID (for example, `com.tencent.mm.ts`).
 
@@ -55,7 +62,8 @@ the completed change with Git.
 
 ## Subscription Safety
 
-Give `src/subscription.ts` a unique, non-placeholder numeric `id` before
-publishing. Review selectors carefully: broad or unstable selectors can affect
+Do not introduce global rules; keep `globalGroups.ts` empty and scope every
+rule to its target app. Give `src/subscription.ts` a unique, non-placeholder
+numeric `id` before publishing. Review selectors carefully: broad or unstable selectors can affect
 unintended screens. Keep update and support URLs accurate when customizing the
 template.
